@@ -410,3 +410,6 @@ footer .wrap{position:relative;padding-top:72px;padding-bottom:40px;display:flex
 .calc-out{grid-column:1/-1;margin:0;color:var(--soft);font-size:14.5px}
 .calc-out b{color:var(--text)}
 @media (max-width:480px){.calc-in{grid-template-columns:1fr 1fr}}
+
+.review-btn{margin-top:18px;align-self:flex-start;gap:8px;text-transform:none}
+.review-btn svg{color:#fbbc04}

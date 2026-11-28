@@ -40,6 +40,7 @@
       else if (/wa\.me|whatsapp/i.test(h)) track('whatsapp_click', { location: where });
       else if (h === '#quote') track('quote_button_click', { location: where });
       else if (/google\.com\/maps/.test(h)) track('directions_click', { location: where });
+      else if (/g\.page\/r\//.test(h)) track('review_click', { location: where });
     }, true);
   }
   /* social media links (each one has its own on/off switch in the admin) */
@@ -300,7 +301,8 @@
       '<div class="txt reveal"><span class="eyebrow">' + esc(ct.eyebrow) + '</span><h2 class="h2 big" style="color:var(--accent)">' + esc(ct.title) + '</h2>' +
       (ct.text ? '<p class="sub">' + esc(ct.text) + '</p>' : '') +
       '<div class="phones">' + arr(ct.phones).map(function (p) { return '<a href="tel:' + digits(p) + '">' + esc(p) + '</a>'; }).join('') + '</div>' +
-      '<div class="cinfo">' + (ct.email ? '<a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + '</a>' : '') + (ct.address ? '<span>' + esc(ct.address) + '</span>' : '') + '</div></div>' +
+      '<div class="cinfo">' + (ct.email ? '<a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + '</a>' : '') + (ct.address ? '<span>' + esc(ct.address) + '</span>' : '') + '</div>' +
+      (ct.reviewUrl ? '<a class="btn btn-ghost review-btn" href="' + url(ct.reviewUrl) + '" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Review us on Google</a>' : '') + '</div>' +
       '<form class="quote-form reveal" id="qform" novalidate>' +
       '<div class="f2"><label class="f">Full name<input name="name" type="text" autocomplete="name" placeholder="Your name"></label>' +
       '<label class="f">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+251 …" required></label></div>' +
@@ -338,7 +340,7 @@
       '<p class="ftag">' + esc(f.tagline) + ' <b>' + esc(f.taglineBold) + '</b></p></div>' +
       '<div class="fcols"><div><h4>Company</h4>' + nav.map(function (n) { return '<a href="' + n[0] + '">' + esc(n[1]) + '</a>'; }).join('') + '</div>' +
       '<div><h4>Contact</h4>' + arr(ct.phones).map(function (p) { return '<a href="tel:' + digits(p) + '">' + esc(p) + '</a>'; }).join('') +
-      (ct.email ? '<a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + '</a>' : '') + (ct.address ? '<span>' + esc(ct.address) + '</span>' : '') + '</div></div></div>' +
+      (ct.email ? '<a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + '</a>' : '') + (ct.address ? '<span>' + esc(ct.address) + '</span>' : '') + (ct.reviewUrl ? '<a href="' + url(ct.reviewUrl) + '" target="_blank" rel="noopener">Review us on Google</a>' : '') + '</div></div></div>' +
       '<div class="fbot"><span>' + esc(f.copyright) + '</span><span><em>' + esc(f.website) + '</em>' + (f.tin ? ' · ' + esc(f.tin) : '') + '</span></div></div></footer>';
 
     /* floating */

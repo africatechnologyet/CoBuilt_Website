@@ -50,6 +50,7 @@
       { k: 'phones', t: 'strings', l: 'Phone numbers', add: 'Add phone', h: 'The first number is used for the "Call now" buttons.' },
       T('email', 'Email', 'Quote requests can be sent here by email.'), T('address', 'Address'),
       T('whatsapp', 'WhatsApp number for quote requests', 'Include the country code, e.g. +251 911 246 502. Leave empty to hide the WhatsApp button.'),
+      T('reviewUrl', 'Google review link', 'Your link from Google Business Profile, Ask for reviews. Leave empty to hide the Review us on Google button.'),
       { k: 'formGrades', t: 'strings', l: 'Grade buttons in the form', add: 'Add grade button' }] },
     { key: 'faq', label: 'FAQ (questions & answers)', desc: 'Common customer questions. Google can show these answers directly in search results.', fields: [SHOW].concat(HEAD, [TA('text', 'Text beside the title'),
       { k: 'items', t: 'list', add: 'Add question', title: 'Question', fields: [T('q', 'Question'), TA('a', 'Answer')] },
