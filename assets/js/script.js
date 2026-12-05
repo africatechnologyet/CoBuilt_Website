@@ -88,7 +88,7 @@
     gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'
   };
   function icon(name, size) {
-    return '<svg aria-hidden="true" width="' + (size || 26) + '" height="' + (size || 26) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + (ICONS[name] || ICONS.truck) + '"></path></svg>';
+    return '<svg aria-hidden="true" width="' + (size || 26) + '" height="' + (size || 26) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="' + (ICONS[name] || ICONS.truck) + '"></path></svg>';
   }
   var SVG = {
     arrow: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>',
@@ -103,6 +103,24 @@
     wa: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"></path></svg>'
   };
 
+  var TRUCK = '<svg class="truck" aria-hidden="true" viewBox="0 0 124 60" width="124" height="60">' +
+    '<defs><clipPath id="drumClip"><rect x="14" y="10" width="68" height="30" rx="15"></rect></clipPath></defs>' +
+    '<rect x="8" y="39" width="106" height="6" rx="2" fill="#3A3A42"></rect>' +
+    '<g transform="rotate(-10 48 25)"><rect x="14" y="10" width="68" height="30" rx="15" fill="#D4D4D8"></rect>' +
+    '<g clip-path="url(#drumClip)"><g class="stripes">' +
+    [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<path d="M' + (i * 16 - 8) + ' 44 L' + (i * 16 + 8) + ' 6" stroke="var(--accent)" stroke-width="5"></path>'; }).join('') +
+    '</g></g><rect x="14" y="10" width="68" height="30" rx="15" fill="none" stroke="#A1A1AA" stroke-width="1.5"></rect></g>' +
+    '<path d="M84 39 L86 22 Q86 18 90 18 L104 18 L116 31 L116 39 Z" fill="var(--accent)"></path>' +
+    '<path d="M91 22 L103 22 L111 31 L91 31 Z" fill="#0D0D0F" opacity=".75"></path>' +
+    [26, 44, 100].map(function (x) { return '<g transform="translate(' + x + ' 47)"><circle r="8" fill="#18181B" stroke="#52525B" stroke-width="2"></circle><g class="wheel"><path d="M-5 0H5M0 -5V5" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"></path></g></g>'; }).join('') +
+    '</svg>';
+  function strengthMeter(str) {
+    var nums = String(str || '').match(/\d+(?:\.\d+)?/g);
+    if (!nums) return '';
+    var mpa = Math.max.apply(null, nums.map(Number));
+    if (!(mpa > 0)) return '';
+    return '<span class="meter" aria-hidden="true"><i style="--w:' + Math.min(1, mpa / 70).toFixed(3) + '"></i></span>';
+  }
   function ytId(u) {
     var m = String(u || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/);
     return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(String(u || '').trim()) ? String(u).trim() : '');
@@ -178,7 +196,10 @@
     var heroLogos = h.showLogos === false ? [] : clients.slice(0, h.logoCount || 6);
     var isPhone = window.matchMedia && matchMedia('(max-width:640px)').matches;
     var bgv = h.backgroundVideo && (!isPhone || h.videoOnPhones) ? '<video class="hero-video" data-src="' + url(h.backgroundVideo) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '';
-    html += '<section class="hero' + (bgv ? ' has-video' : '') + '" id="top">' + bgv + '<div class="vignette"></div><div class="spot"></div><div class="hero-in">' +
+    html += '<section class="hero' + (bgv ? ' has-video' : '') + '" id="top">' + bgv + '<div class="vignette"></div><div class="spot"></div><div class="dust" aria-hidden="true">' + Array.apply(null, Array(14)).map(function (_, i) {
+      var r = function (a, b) { return (a + ((i * 9301 + 49297) % 233280) / 233280 * (b - a)); };
+      return '<i style="left:' + ((i * 37) % 100) + '%;--s:' + (2 + (i % 4)) + 'px;--d:' + (14 + (i * 7) % 12) + 's;--dl:-' + r(0, 14).toFixed(1) + 's;--x:' + (((i % 5) - 2) * 18) + 'px"></i>';
+    }).join('') + '</div><div class="hero-in">' +
       '<div class="par" data-par="-14,-10"><img class="hero-logo" src="' + url(b.logo) + '" alt="' + esc(b.name) + ' Solutions" width="686" height="720"></div>' +
       '<h1 class="par" data-par="8,6"><span class="concrete l1">' + esc(h.line1) + '</span><span class="concrete l2">' + esc(h.line2) + '</span></h1>' +
       '<span class="rule" aria-hidden="true"></span>' +
@@ -256,7 +277,7 @@
         '<div class="head reveal"><div><span class="eyebrow">' + esc(gr.eyebrow) + '</span><h2 class="h2">' + esc(gr.title) + ' <em>' + esc(gr.highlight) + '</em></h2>' + (gr.text ? '<p class="sub" style="max-width:680px">' + esc(gr.text) + '</p>' : '') + '</div></div>' +
         '<div class="table-box reveal"><table><thead><tr><th scope="col">Grade</th><th scope="col">Strength</th><th scope="col">Typical use</th>' + (hasPrice ? '<th scope="col" style="text-align:right">Price / m³</th>' : '') + '<th scope="col"><span class="sr">Action</span></th></tr></thead><tbody>' +
         arr(gr.items).map(function (g) {
-          return '<tr class="row"><td class="g">' + esc(g.name) + '</td><td class="s">' + esc(g.strength) + '</td><td class="u">' + esc(g.use) + '</td>' + (hasPrice ? '<td class="p">' + esc(g.price) + '</td>' : '') +
+          return '<tr class="row"><td class="g">' + esc(g.name) + '</td><td class="s">' + esc(g.strength) + strengthMeter(g.strength) + '</td><td class="u">' + esc(g.use) + '</td>' + (hasPrice ? '<td class="p">' + esc(g.price) + '</td>' : '') +
             '<td class="a"><a class="row-link" href="#quote" data-grade="' + esc(g.name) + '">Get quote →</a></td></tr>';
         }).join('') + '</tbody></table></div>' +
         (arr(gr.testedBy).length ? '<div class="tested reveal"><b>' + esc(gr.testedByTitle) + '</b>' + arr(gr.testedBy).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
@@ -281,7 +302,7 @@
     /* steps */
     var sp = c.steps;
     if (shown(sp)) {
-      html += '<section class="sec panel" id="process"><div class="wrap">' + head(sp, false) + '<ol class="steps">' + arr(sp.items).map(function (s, i) {
+      html += '<section class="sec panel" id="process"><div class="wrap">' + head(sp, false) + '<div class="route" aria-hidden="true"><span class="road"></span><span class="fill"></span><span class="rider">' + TRUCK + '</span></div><ol class="steps">' + arr(sp.items).map(function (s, i) {
         return '<li class="reveal"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></li>';
       }).join('') + '</ol></div></section>';
     }
@@ -348,7 +369,7 @@
     var waNum = String(ct.whatsapp || '').replace(/\D/g, '');
     html += '<a href="#top" class="totop hide" id="totop" aria-label="Back to top">' + SVG.up + '</a>' +
       '<div class="mbar away">' + (phone1 ? '<a class="call" href="tel:' + digits(phone1) + '">' + SVG.phone + 'Call now</a>' : '') + '<a class="q" href="#quote">Get a quote</a></div>' +
-      (waNum ? '<a class="wafab" href="https://wa.me/' + waNum + '?text=' + encodeURIComponent(ct.whatsappGreeting || 'Hello CoBuilt, I would like a quote for ready mix concrete.') + '" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">' + SVG.wa.replace('width="18" height="18"', 'width="28" height="28"') + '</a>' : '') +
+      (waNum ? '<a class="wafab" href="https://wa.me/' + waNum + '?text=' + encodeURIComponent(ct.whatsappGreeting || 'Hello CoBuilt, I would like a quote for ready mix concrete.') + '" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">' + SVG.wa.replace('width="18" height="18"', 'width="28" height="28"') + '<span class="watip">Chat with us</span></a>' : '') +
       '<div class="toast" id="toast" role="status"></div>';
 
     app.innerHTML = html;
@@ -439,7 +460,12 @@
         cd.addEventListener('pointermove', function (e) {
           var r = cd.getBoundingClientRect();
           cd.style.setProperty('--mx', (e.clientX - r.left) + 'px'); cd.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          if (cd.classList.contains('card')) {
+            cd.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 8).toFixed(2) + 'deg');
+            cd.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2) + 'deg');
+          }
         });
+        cd.addEventListener('pointerleave', function () { cd.style.removeProperty('--rx'); cd.style.removeProperty('--ry'); });
       });
       document.querySelectorAll('.btn-primary').forEach(function (bt) {
         bt.addEventListener('pointermove', function (e) {
@@ -519,9 +545,25 @@
 
     // back to top visibility
     var totop = document.getElementById('totop'), mbar = app.querySelector('.mbar'), hero = app.querySelector('.hero'), ticking = false;
+    var proc = document.getElementById('process'), stepEls = proc ? proc.querySelectorAll('.steps li') : [];
+    function routeProgress() {
+      if (!proc) return;
+      if (reduce || instant) { proc.style.setProperty('--p', 1); stepEls.forEach(function (li) { li.classList.add('on'); }); return; }
+      var r = proc.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      var rte = proc.querySelector('.route'), rt = (rte && rte.offsetParent ? rte : proc).getBoundingClientRect().top;
+      var p = Math.max(0, Math.min(1, (innerHeight * 0.92 - rt) / (innerHeight * 0.55)));
+      proc.style.setProperty('--p', p.toFixed(4));
+      var wide = innerWidth > 1024;
+      stepEls.forEach(function (li, i) {
+        var on = wide ? p >= (i / Math.max(1, stepEls.length - 1)) * 0.92 : li.getBoundingClientRect().top < innerHeight * 0.75;
+        li.classList.toggle('on', on);
+      });
+    }
     function onScroll() {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
+        routeProgress();
         totop.classList.toggle('hide', scrollY < 500);
         // bottom Call / Quote bar: hidden on the first screen (hero), shown once the visitor scrolls past it
         if (mbar) mbar.classList.toggle('away', !hero || hero.getBoundingClientRect().bottom > innerHeight * 0.25);

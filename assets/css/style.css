@@ -107,7 +107,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(13,13,15,.82);border
 .card h3{font-size:22px;font-weight:500;letter-spacing:.4px;text-transform:uppercase;color:#fff}
 .card p{font-size:15px;line-height:1.6;color:var(--muted)}
 @media (hover:hover){
-  .card:hover{border-color:var(--accent);transform:perspective(900px) rotateX(3deg) translateY(-6px);background:#18181C}
+  .card:hover{border-color:var(--accent);transform:perspective(900px) rotateX(var(--rx,3deg)) rotateY(var(--ry,0deg)) translateY(-6px);background:#18181C}
   .tile:hover{transform:translateY(-4px) scale(1.04)}
   .zoom:hover img{transform:scale(1.05)}
 }
@@ -424,3 +424,66 @@ footer .wrap{position:relative;padding-top:72px;padding-bottom:40px;display:flex
   .hero .par:has(.hero-logo){display:none}
 }
 @media print{.wafab{display:none}}
+
+/* ================= creative motion, round 2 (all skipped for reduced motion) ================= */
+/* mixer-truck route above the "How it works" steps */
+.route{display:none}
+.steps .n{transition:color .5s ease,text-shadow .5s ease}
+.steps li{transition:border-color .5s ease}
+.steps li.on .n{color:var(--accent);text-shadow:0 0 24px rgba(240,110,34,.35)}
+@media (min-width:1025px){
+  .route{display:block;position:relative;height:72px;margin:0 0 18px}
+  .route .road{position:absolute;left:0;right:0;bottom:6px;height:2px;background:repeating-linear-gradient(90deg,#3A3A42 0 18px,transparent 18px 30px)}
+  .route .fill{position:absolute;left:0;bottom:6px;height:2px;width:calc(var(--p,0) * 100%);background:var(--accent);box-shadow:0 0 12px rgba(240,110,34,.6)}
+  .route .rider{position:absolute;bottom:0;left:calc(var(--p,0) * (100% - 124px));will-change:left}
+  .steps li{border-top-color:#2A2A30}
+  .steps li.on{border-top-color:var(--accent)}
+}
+.truck{display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.truck .wheel{transform:rotate(calc(var(--p,0) * 1440deg))}
+.truck .stripes{animation:drumTurn 1.6s linear infinite}
+@keyframes drumTurn{to{transform:translateX(16px)}}
+
+/* strength meter in the grade table */
+.meter{display:block;width:90px;height:4px;margin-top:8px;border-radius:4px;background:#2A2A30;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent-soft),var(--accent));transform-origin:left;transform:scaleX(var(--w,0))}
+
+/* cement dust drifting up through the hero */
+.dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-10px;width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:rgba(230,230,235,.55);filter:blur(.6px);opacity:0}
+
+/* WhatsApp chat label */
+.watip{position:absolute;left:66px;white-space:nowrap;background:#fff;color:#0D0D0F;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .3s,transform .3s}
+.wafab:hover .watip{opacity:1;transform:none}
+@media (max-width:640px){.watip{display:none}}
+
+@media (prefers-reduced-motion:no-preference){
+  .dust i{animation:dustUp var(--d,18s) linear var(--dl,0s) infinite}
+  /* service icons draw their lines when the card appears */
+  .card .ic path{stroke-dasharray:1;stroke-dashoffset:1}
+  .card.reveal.in .ic path{animation:draw 1.4s cubic-bezier(.65,0,.35,1) calc(.3s + var(--i,0) * 90ms) forwards}
+  .card .ic{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s}
+  .card:hover .ic{transform:translateY(-3px) rotate(-6deg);background:rgba(240,110,34,.2)}
+  /* strength bars fill row by row */
+  .table-box.reveal .meter i{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .table-box.reveal.in .meter i{transform:scaleX(var(--w,0));transition-delay:calc(.35s + var(--r,0) * 80ms)}
+  /* quote marks pop in on testimonials */
+  .quote.reveal svg{transform:scale(.4) rotate(-20deg);opacity:0;transition:transform .7s cubic-bezier(.34,1.56,.64,1) .2s,opacity .4s .2s}
+  .quote.reveal.in svg{transform:none;opacity:1}
+  /* map pin drops in */
+  .loc.reveal.in .lpin{animation:pinDrop .8s cubic-bezier(.34,1.56,.64,1) .3s backwards}
+  /* WhatsApp: pops in, then pulses three times to get noticed */
+  .wafab{animation:fabIn .6s cubic-bezier(.34,1.56,.64,1) 1.2s backwards}
+  .wafab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:waPulse 1.8s ease-out 3s 3}
+  @media (hover:hover) and (min-width:641px){.wafab .watip{animation:tipShow 4.5s ease 4s both}}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes dustUp{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.6}85%{opacity:.35}100%{transform:translate3d(var(--x,0),-105vh,0);opacity:0}}
+@keyframes pinDrop{from{transform:translateY(-26px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fabIn{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+@keyframes tipShow{0%{opacity:0;transform:translateX(-8px)}12%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-8px)}}
+@media (prefers-reduced-motion:reduce){.card .ic path{stroke-dasharray:none}}
+.no-intro .card .ic path,.no-intro .meter i,.no-intro .quote svg,.no-intro .lpin,.no-intro .wafab{animation:none !important;transition:none !important;stroke-dashoffset:0 !important;opacity:1 !important}
+.no-intro .meter i{transform:scaleX(var(--w,0)) !important}
+.no-intro .quote svg{transform:none !important}
