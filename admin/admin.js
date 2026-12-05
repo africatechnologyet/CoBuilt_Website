@@ -40,6 +40,8 @@
     { key: 'grades', label: 'Mix grades & prices', desc: 'The price table. Each row has a "Get quote" link that pre-selects the grade in the form.', fields: [SHOW].concat(HEAD, [TA('text', 'Text under the title'),
       { k: 'items', t: 'list', add: 'Add grade', title: 'Grade', fields: [T('name', 'Grade', 'e.g. C30'), T('strength', 'Strength', 'e.g. 30 MPa'), T('use', 'Typical use'), T('price', 'Price / m³', 'e.g. 8,500 ETB or On request')] },
       T('testedByTitle', '"Tested by" heading'), { k: 'testedBy', t: 'strings', l: 'Testing laboratories', add: 'Add laboratory' }]) },
+    { key: 'drive', label: 'Driving mixer truck', desc: 'The CoBuilt mixer truck that drives across the screen as visitors scroll.', fields: [SHOW].concat(HEAD, [TA('text', 'Text'),
+      T('buttonText', 'Button text', 'The button calls the first phone number.'), T('bigText', 'Large faint words behind the truck', 'e.g. COBUILT · READY MIX · 24/7 ·')]) },
     { key: 'fleet', label: 'Truck banner', desc: 'The full-width photo with the fleet message.', fields: [SHOW].concat(HEAD, [TA('text', 'Text'), IMG('image', 'Banner photo', 'wide')]) },
     { key: 'testimonials', label: 'Testimonials', desc: 'Quotes from your clients.', fields: [SHOW].concat(HEAD, [TA('text', 'Text beside the title'),
       { k: 'items', t: 'list', add: 'Add testimonial', title: 'Testimonial', fields: [TA('quote', 'Quote'), T('who', 'Company / person'), T('project', 'Project')] }]) },
@@ -514,7 +516,7 @@
   };
   var HIDE_OPTS = [
     ['heroLogos', 'Client logos under the top buttons'], ['stats', 'Key figures'], ['clients', 'Scrolling client logos'], ['services', 'Services'], ['video', 'Video section'], ['heroVideo', 'Top background video'],
-    ['plant', 'Batching plant'], ['lab', 'Laboratory'], ['grades', 'Mix grades & prices'], ['fleet', 'Truck banner'],
+    ['plant', 'Batching plant'], ['lab', 'Laboratory'], ['grades', 'Mix grades & prices'], ['drive', 'Driving mixer truck'], ['fleet', 'Truck banner'],
     ['testimonials', 'Testimonials'], ['steps', 'How it works'], ['faq', 'FAQ'], ['location', 'Location & map'], ['backToTop', 'Back-to-top button']
   ];
   function ensureDevices() {

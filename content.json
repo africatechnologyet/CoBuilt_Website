@@ -298,6 +298,15 @@
       "ARCON Design Build"
     ]
   },
+  "drive": {
+    "show": true,
+    "eyebrow": "Our fleet",
+    "title": "On the road",
+    "highlight": "24/7",
+    "text": "XCMG mixer trucks in CoBuilt colours deliver fresh concrete across Addis Ababa, day and night. Call dispatch to book your pour.",
+    "buttonText": "Book a delivery",
+    "bigText": "COBUILT · READY MIX · 24/7 ·"
+  },
   "fleet": {
     "show": true,
     "eyebrow": "Mixer trucks",

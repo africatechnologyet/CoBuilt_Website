@@ -131,7 +131,7 @@
   var HIDE = {
     heroLogos: '.hero .tiles', stats: '#stats', clients: '.clients', services: '#services', plant: '#plant-block', lab: '#lab-block',
     video: '#video', heroVideo: '.hero-video',
-    grades: '#grades', fleet: '.fleet', testimonials: '#projects', steps: '#process', callBar: '.mbar', backToTop: '.totop', location: '#location', faq: '#faq'
+    grades: '#grades', drive: '#drive', fleet: '.fleet', testimonials: '#projects', steps: '#process', callBar: '.mbar', backToTop: '.totop', location: '#location', faq: '#faq'
   };
   var MEDIA = { phone: '(max-width:640px)', tablet: '(min-width:641px) and (max-width:1024px)', computer: '(min-width:1025px)' };
   function px(v, lo, hi) { v = Number(v); return isFinite(v) && v > 0 ? Math.min(hi, Math.max(lo, v)) + 'px' : ''; }
@@ -282,6 +282,25 @@
         }).join('') + '</tbody></table></div>' +
         (arr(gr.testedBy).length ? '<div class="tested reveal"><b>' + esc(gr.testedByTitle) + '</b>' + arr(gr.testedBy).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
         '</div></section>';
+    }
+
+    /* drive-by: the real CoBuilt mixer crosses the screen as the visitor scrolls */
+    var dv = c.drive;
+    if (shown(dv)) {
+      var WHEELS = [[9.322, 64.566], [58.757, 66.246], [73.785, 66.667]];
+      var big = esc(dv.bigText || 'COBUILT · READY MIX · 24/7 ·');
+      html += '<section class="drive" id="drive" aria-label="' + esc((dv.title || '') + ' ' + (dv.highlight || '')) + '">' +
+        '<div class="drive-words" aria-hidden="true"><span class="dw1">' + big + ' ' + big + '</span><span class="dw2">' + big + ' ' + big + '</span></div>' +
+        '<div class="wrap drive-head reveal"><span class="eyebrow">' + esc(dv.eyebrow) + '</span><h2 class="h2">' + esc(dv.title) + ' <em>' + esc(dv.highlight) + '</em></h2>' +
+        (dv.text ? '<p class="sub">' + esc(dv.text) + '</p>' : '') +
+        (phone1 ? '<a class="btn btn-primary" href="tel:' + digits(phone1) + '">' + SVG.phone.replace('style="color:var(--accent)"', '') + esc(dv.buttonText || 'Book a delivery') + '</a>' : '') + '</div>' +
+        '<div class="drive-stage"><div class="road" aria-hidden="true"></div>' +
+        '<div class="rig"><div class="rig-shadow" aria-hidden="true"></div><span class="beam" aria-hidden="true"></span>' +
+        '<img class="rig-body" src="assets/img/truck/cobuilt-mixer-1500.webp" srcset="assets/img/truck/cobuilt-mixer-900.webp 900w, assets/img/truck/cobuilt-mixer-1500.webp 1500w" sizes="(max-width:640px) 96vw, 860px" width="1500" height="605" alt="CoBuilt Solutions XCMG concrete mixer truck" loading="lazy" decoding="async">' +
+        '<span class="glint" aria-hidden="true"></span>' +
+        WHEELS.map(function (w, i) { return '<img class="wheel-img" src="assets/img/truck/wheel-' + (i + 1) + '.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="left:' + w[0] + '%;top:' + w[1] + '%">'; }).join('') +
+        '<span class="puffs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
+        '</div></div></section>';
     }
 
     /* fleet */
@@ -560,10 +579,32 @@
         li.classList.toggle('on', on);
       });
     }
+    var drive = document.getElementById('drive'), rig = drive && drive.querySelector('.rig'), lastX = null, speed = 0, idle = 0;
+    function driveBy() {
+      if (!drive || !rig) return;
+      if (reduce || instant) { drive.style.setProperty('--x', '0px'); drive.style.setProperty('--glint', '.5'); return; }
+      var r = drive.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > innerHeight + 100) return;
+      // 0 when the section enters at the bottom, 1 when it leaves at the top
+      var p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+      var u = p - 0.5, f = u < 0 ? -Math.pow(-u * 2, 2.2) / 2 : Math.pow(u * 2, 2.2) / 2; // arrives fast, pauses in the middle, leaves
+      var w = rig.offsetWidth, travel = innerWidth / 2 + w / 2 + 40;
+      var x = -f * 2 * travel; // positive = right of centre; truck faces left and drives left
+      var wheelPx = w * 0.1356 / 2;
+      drive.style.setProperty('--x', x.toFixed(1) + 'px');
+      drive.style.setProperty('--turn', (x / wheelPx * 57.2958).toFixed(1) + 'deg');
+      drive.style.setProperty('--p', p.toFixed(4));
+      drive.style.setProperty('--glint', Math.max(0, Math.min(1, (p - 0.35) / 0.3)).toFixed(3));
+      if (lastX !== null) speed = Math.min(1, speed * 0.6 + Math.abs(x - lastX) / 40);
+      lastX = x;
+      drive.style.setProperty('--v', speed.toFixed(3));
+      clearTimeout(idle); idle = setTimeout(function () { speed = 0; drive.style.setProperty('--v', 0); }, 160);
+    }
     function onScroll() {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
         routeProgress();
+        driveBy();
         totop.classList.toggle('hide', scrollY < 500);
         // bottom Call / Quote bar: hidden on the first screen (hero), shown once the visitor scrolls past it
         if (mbar) mbar.classList.toggle('away', !hero || hero.getBoundingClientRect().bottom > innerHeight * 0.25);
