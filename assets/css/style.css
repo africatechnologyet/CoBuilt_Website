@@ -58,7 +58,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(13,13,15,.82);border
 .hero.hovering .spot{opacity:1}
 .hero-in{position:relative;padding:72px 20px 64px;min-height:760px;min-height:clamp(640px,100svh,880px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
 .par{transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.hero-logo{width:clamp(120px,14vw,170px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));animation:drop 1s cubic-bezier(.2,.7,.2,1) .05s both}
+.hero-logo{width:clamp(120px,14vw,170px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));animation:drop .7s cubic-bezier(.2,.7,.2,1) 0s both}
 .hero h1{display:flex;flex-direction:column;align-items:center;line-height:.9}
 .concrete{
   background-image:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 58%),var(--letter-img),linear-gradient(#d9d9dc,#a9a9ae);
@@ -66,11 +66,11 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(13,13,15,.82);border
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   animation:sheen 6s cubic-bezier(.4,0,.2,1) 1.4s infinite
 }
-.l1{font-family:Anton,Oswald,sans-serif;font-size:clamp(58px,11.5vw,136px);font-size:min(var(--t1,136px),21vw);font-weight:400;letter-spacing:2px;text-transform:uppercase;filter:drop-shadow(0 6px 18px rgba(0,0,0,.7));animation:crack 1.1s cubic-bezier(.7,0,.2,1) .35s both,sheen 6s cubic-bezier(.4,0,.2,1) 1.4s infinite}
-.l2{font-family:Oswald,sans-serif;font-size:clamp(44px,9.4vw,112px);font-size:min(calc(var(--t1,136px) * .82),14vw);font-weight:300;letter-spacing:clamp(3px,.8vw,10px);text-transform:uppercase;margin-top:6px;-webkit-text-stroke:1px rgba(255,255,255,.35);animation:crack 1.1s cubic-bezier(.7,0,.2,1) .6s both,sheen 6s cubic-bezier(.4,0,.2,1) 1.6s infinite}
-.rule{width:120px;height:3px;background:var(--accent);border-radius:3px;transform-origin:left;animation:bar 1.2s cubic-bezier(.2,.7,.2,1) 1s both}
-.hero p.lead{font-size:clamp(16px,2.2vw,19px);line-height:1.6;color:var(--soft);max-width:620px;animation:rise .9s cubic-bezier(.2,.7,.2,1) .95s both}
-.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:rise .9s cubic-bezier(.2,.7,.2,1) 1.1s both}
+.l1{font-family:Anton,Oswald,sans-serif;font-size:clamp(58px,11.5vw,136px);font-size:min(var(--t1,136px),21vw);font-weight:400;letter-spacing:2px;text-transform:uppercase;filter:drop-shadow(0 6px 18px rgba(0,0,0,.7));animation:crack .8s cubic-bezier(.7,0,.2,1) .1s both,sheen 6s cubic-bezier(.4,0,.2,1) 1.4s infinite}
+.l2{font-family:Oswald,sans-serif;font-size:clamp(44px,9.4vw,112px);font-size:min(calc(var(--t1,136px) * .82),14vw);font-weight:300;letter-spacing:clamp(3px,.8vw,10px);text-transform:uppercase;margin-top:6px;-webkit-text-stroke:1px rgba(255,255,255,.35);animation:crack .8s cubic-bezier(.7,0,.2,1) .2s both,sheen 6s cubic-bezier(.4,0,.2,1) 1.6s infinite}
+.rule{width:120px;height:3px;background:var(--accent);border-radius:3px;transform-origin:left;animation:bar .8s cubic-bezier(.2,.7,.2,1) .35s both}
+.hero p.lead{font-size:clamp(16px,2.2vw,19px);line-height:1.6;color:var(--soft);max-width:620px;animation:rise .6s cubic-bezier(.2,.7,.2,1) .3s both}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:rise .6s cubic-bezier(.2,.7,.2,1) .4s both}
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
 .tile{width:96px;height:86px;background:#fff;border-radius:6px;padding:8px;display:flex;align-items:center;justify-content:center;transition:transform .25s}
 .tile img{max-width:100%;max-height:100%;object-fit:contain}
@@ -413,3 +413,14 @@ footer .wrap{position:relative;padding-top:72px;padding-bottom:40px;display:flex
 
 .review-btn{margin-top:18px;align-self:flex-start;gap:8px;text-transform:none}
 .review-btn svg{color:#fbbc04}
+
+/* floating WhatsApp button */
+.wafab{position:fixed;left:20px;bottom:24px;z-index:36;width:56px;height:56px;border-radius:999px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s,bottom .35s ease}
+.wafab:hover{transform:scale(1.08)}
+@media (max-width:640px){
+  .wafab{bottom:calc(86px + env(safe-area-inset-bottom));width:52px;height:52px}
+  .mbar.away~.wafab{bottom:calc(20px + env(safe-area-inset-bottom))}
+  /* phones: the header already shows the logo, so the big hero logo is dropped and the headline sits higher */
+  .hero .par:has(.hero-logo){display:none}
+}
+@media print{.wafab{display:none}}

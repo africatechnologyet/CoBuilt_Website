@@ -186,7 +186,7 @@
       '<div class="cta"><a class="btn btn-primary btn-lg" href="#quote">' + esc(h.buttonText || 'Request a quote') + SVG.arrow + '</a>' +
       (phone1 ? '<a class="btn btn-ghost btn-lg" href="tel:' + digits(phone1) + '" style="text-transform:none">' + esc(phone1) + '</a>' : '') + '</div>' +
       (heroLogos.length ? '<div class="tiles">' + heroLogos.map(function (l, i) {
-        return '<span class="tile" style="animation-delay:' + (1.25 + i * 0.08).toFixed(2) + 's"><img src="' + url(l.image) + '" alt="' + esc(l.name) + '" loading="lazy"></span>';
+        return '<span class="tile" style="animation-delay:' + (0.5 + i * 0.05).toFixed(2) + 's"><img src="' + url(l.image) + '" alt="' + esc(l.name) + '" loading="lazy"></span>';
       }).join('') + '</div>' : '') +
       '<a href="#stats" class="cue" aria-label="Scroll down">' + SVG.down + '</a></div></section>';
 
@@ -195,7 +195,7 @@
     if (stats.length) {
       html += '<section class="stats" id="stats" aria-label="Key figures"><div class="wrap">' + stats.map(function (s) {
         var n = Number(s.value);
-        var val = isFinite(n) ? '<span data-count="' + n + '">0</span>' : esc(s.value);
+        var val = isFinite(n) ? '<span data-count="' + n + '">' + n.toLocaleString('en-US') + '</span>' : esc(s.value);
         return '<div class="stat"><b>' + val + esc(s.suffix) + '</b><span>' + esc(s.label) + '</span></div>';
       }).join('') + '</div></section>';
     }
@@ -251,11 +251,12 @@
     /* grades */
     var gr = c.grades;
     if (shown(gr)) {
+      var hasPrice = arr(gr.items).some(function (g) { var p = String(g.price || '').trim(); return p && !/^on request$/i.test(p); });
       html += '<section class="sec" id="grades"><div class="wrap">' +
         '<div class="head reveal"><div><span class="eyebrow">' + esc(gr.eyebrow) + '</span><h2 class="h2">' + esc(gr.title) + ' <em>' + esc(gr.highlight) + '</em></h2>' + (gr.text ? '<p class="sub" style="max-width:680px">' + esc(gr.text) + '</p>' : '') + '</div></div>' +
-        '<div class="table-box reveal"><table><thead><tr><th scope="col">Grade</th><th scope="col">Strength</th><th scope="col">Typical use</th><th scope="col" style="text-align:right">Price / m³</th><th scope="col"><span class="sr">Action</span></th></tr></thead><tbody>' +
+        '<div class="table-box reveal"><table><thead><tr><th scope="col">Grade</th><th scope="col">Strength</th><th scope="col">Typical use</th>' + (hasPrice ? '<th scope="col" style="text-align:right">Price / m³</th>' : '') + '<th scope="col"><span class="sr">Action</span></th></tr></thead><tbody>' +
         arr(gr.items).map(function (g) {
-          return '<tr class="row"><td class="g">' + esc(g.name) + '</td><td class="s">' + esc(g.strength) + '</td><td class="u">' + esc(g.use) + '</td><td class="p">' + esc(g.price) + '</td>' +
+          return '<tr class="row"><td class="g">' + esc(g.name) + '</td><td class="s">' + esc(g.strength) + '</td><td class="u">' + esc(g.use) + '</td>' + (hasPrice ? '<td class="p">' + esc(g.price) + '</td>' : '') +
             '<td class="a"><a class="row-link" href="#quote" data-grade="' + esc(g.name) + '">Get quote →</a></td></tr>';
         }).join('') + '</tbody></table></div>' +
         (arr(gr.testedBy).length ? '<div class="tested reveal"><b>' + esc(gr.testedByTitle) + '</b>' + arr(gr.testedBy).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
@@ -344,8 +345,10 @@
       '<div class="fbot"><span>' + esc(f.copyright) + '</span><span><em>' + esc(f.website) + '</em>' + (f.tin ? ' · ' + esc(f.tin) : '') + '</span></div></div></footer>';
 
     /* floating */
+    var waNum = String(ct.whatsapp || '').replace(/\D/g, '');
     html += '<a href="#top" class="totop hide" id="totop" aria-label="Back to top">' + SVG.up + '</a>' +
       '<div class="mbar away">' + (phone1 ? '<a class="call" href="tel:' + digits(phone1) + '">' + SVG.phone + 'Call now</a>' : '') + '<a class="q" href="#quote">Get a quote</a></div>' +
+      (waNum ? '<a class="wafab" href="https://wa.me/' + waNum + '?text=' + encodeURIComponent(ct.whatsappGreeting || 'Hello CoBuilt, I would like a quote for ready mix concrete.') + '" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">' + SVG.wa.replace('width="18" height="18"', 'width="28" height="28"') + '</a>' : '') +
       '<div class="toast" id="toast" role="status"></div>';
 
     app.innerHTML = html;
