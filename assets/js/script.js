@@ -579,7 +579,12 @@
         li.classList.toggle('on', on);
       });
     }
-    var drive = document.getElementById('drive'), rig = drive && drive.querySelector('.rig'), lastX = null, speed = 0, idle = 0;
+    var drive = document.getElementById('drive'), rig = drive && drive.querySelector('.rig'), lastX = null, speed = 0, idle = 0, rigW = 0;
+    if (drive && 'IntersectionObserver' in window) {
+      var nio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { drive.classList.add('near'); nio.disconnect(); } }, { rootMargin: '600px 0px' });
+      nio.observe(drive);
+    } else if (drive) drive.classList.add('near');
+    addEventListener('resize', function () { rigW = 0; }, { passive: true });
     function driveBy() {
       if (!drive || !rig) return;
       if (reduce || instant) { drive.style.setProperty('--x', '0px'); drive.style.setProperty('--glint', '.5'); return; }
@@ -588,7 +593,7 @@
       // 0 when the section enters at the bottom, 1 when it leaves at the top
       var p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
       var u = p - 0.5, f = u < 0 ? -Math.pow(-u * 2, 2.2) / 2 : Math.pow(u * 2, 2.2) / 2; // arrives fast, pauses in the middle, leaves
-      var w = rig.offsetWidth, travel = innerWidth / 2 + w / 2 + 40;
+      var w = rigW || (rigW = rig.offsetWidth), travel = innerWidth / 2 + w / 2 + 40;
       var x = -f * 2 * travel; // positive = right of centre; truck faces left and drives left
       var wheelPx = w * 0.1356 / 2;
       drive.style.setProperty('--x', x.toFixed(1) + 'px');
@@ -685,7 +690,7 @@
     });
     host.postMessage({ type: 'cobuilt-preview-ready' }, location.origin);
   } else {
-    fetch('content.json?v=' + Date.now(), { cache: 'no-store' })
+    fetch('content.json')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (c) { render(c); done(); })
       .catch(function (x) { console.error(x); fail(); });

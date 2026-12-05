@@ -291,7 +291,8 @@ footer .wrap{position:relative;padding-top:72px;padding-bottom:40px;display:flex
 @media (max-width:640px){.vbtn{width:64px;height:64px;margin:-32px 0 0 -32px}}
 
 /* performance: draw far-down sections only when the visitor gets near them */
-#services,#video,#plant,#grades,.fleet,#projects,#process,footer.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* menu links land exactly on each section, below the fixed header */
+section[id]{scroll-margin-top:64px}
 
 /* location */
 .locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
@@ -505,7 +506,7 @@ footer .wrap{position:relative;padding-top:72px;padding-bottom:40px;display:flex
 .rig-shadow{position:absolute;left:4%;right:6%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.75),transparent 70%)}
 .wheel-img{position:absolute;width:13.559%;height:auto;aspect-ratio:1;transform:rotate(var(--turn,0deg));will-change:transform}
 /* light sweeping over the body as it passes the middle */
-.glint{position:absolute;inset:0;pointer-events:none;-webkit-mask:url("../img/truck/cobuilt-mixer-900.webp") center/100% 100% no-repeat;mask:url("../img/truck/cobuilt-mixer-900.webp") center/100% 100% no-repeat;
+.glint{position:absolute;inset:0;pointer-events:none;display:none;
   background:linear-gradient(100deg,transparent 0,transparent calc(var(--glint,0) * 140% - 40%),rgba(255,255,255,.55) calc(var(--glint,0) * 140% - 28%),transparent calc(var(--glint,0) * 140% - 16%),transparent 100%);mix-blend-mode:soft-light}
 /* headlight beam on the road ahead (truck faces left) */
 .beam{position:absolute;left:-26%;bottom:7%;width:30%;height:26%;background:radial-gradient(ellipse at 100% 60%,rgba(255,236,200,.22),rgba(255,236,200,0) 70%);filter:blur(2px);pointer-events:none}
@@ -525,3 +526,5 @@ footer .wrap{position:relative;padding-top:72px;padding-bottom:40px;display:flex
   .beam{display:none}
 }
 .no-intro .rig{transform:translate3d(-50%,0,0)}
+/* the glint mask image is only downloaded once the truck section comes close */
+.drive.near .glint{display:block;-webkit-mask:url("../img/truck/cobuilt-mixer-900.webp") center/100% 100% no-repeat;mask:url("../img/truck/cobuilt-mixer-900.webp") center/100% 100% no-repeat}
